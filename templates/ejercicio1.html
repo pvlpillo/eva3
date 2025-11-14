@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Ejercicio1</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="encabezado">Formulario de Notas</h1>
+    <form method="POST">
+        <div class="form-group">
+            <label for="nota1">Nota 1:</label>
+            <input type="number" min="10" max="70" name="nota1" required value="{{session.get('nota1', '')}}"><br>
+        </div>
+        <div class="form-group">
+            <label for="nota2">Nota 2:</label>
+            <input type="number" min="10" max="70" name="nota2" required value="{{session.get('nota2', '')}}"><br>
+        </div>
+        <div class="form-group">
+            <label for="nota3">Nota 3:</label>
+            <input type="number" min="10" max="70" name="nota3" required value="{{session.get('nota3', '')}}"><br>
+        </div>
+        <div class="form-group">
+            <label for="asistencia">Asistencia (%):</label>
+            <input type="number" min="0" max="100" name="asistencia" required value="{{session.get('asistencia', '')}}"><br>
+        </div>
+        <div class="form-group">
+            <input type="submit" value="Calcular">
+        </div>
+    </form>
+    {% if mensaje and promedio is not none%}
+        <h2>{{ promedio }}</h2>
+        <h3>{{ mensaje }}</h3>
+    {% endif %}
+</div>
+</body>
+</html>

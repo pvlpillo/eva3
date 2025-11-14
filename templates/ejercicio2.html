@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Ejercicio2</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="container">
+    <form method="POST">
+        <div class="form-group">
+            <label class="encabezado" for="nombre1">Nombre 1:</label>
+            <input type="text" name="nombre1" required value="{{session.get('nombre1', '')}}"><br>
+        </div>
+        <div class="form-group">
+            <label class="encabezado" for="nombre2">Nombre 2:</label>
+            <input type="text" name="nombre2" required value="{{session.get('nombre2', '')}}"><br>
+        </div>
+        <div class="form-group">
+            <label class="encabezado" for="nombre3">Nombre 3:</label>
+            <input type="text" name="nombre3" required value="{{session.get('nombre3', '')}}"><br>
+        </div>
+        <div class="form-group">
+            <input type="submit" value="Enviar" style="display:block; margin:20px auto;">
+        </div>
+    </form>
+    {% if nombre_mayor and cantidad_letras is not none%}
+        <p style="text-align: center">{{ nombre_mayor }}</p>
+        <p style="text-align: center">{{ cantidad_letras }}</p>
+    {% endif %}
+</div>1
+</body>
+</html>
